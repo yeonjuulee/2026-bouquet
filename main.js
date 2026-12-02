@@ -294,10 +294,9 @@
       pop.textContent = WISHES[k];
       pop.style.left = `${a.left + a.width / 2 - b.left}px`;
       pop.style.top = `${a.top + a.height / 2 - b.top}px`;
+      pop.classList.remove('is-on');
+      void pop.offsetWidth; // restart with the burst
       pop.classList.add('is-on');
     });
   });
-  const hideWish = () => pop.classList.remove('is-on');
-  window.addEventListener('pointerup', hideWish);
-  window.addEventListener('pointercancel', hideWish);
 })();
