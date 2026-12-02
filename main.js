@@ -280,4 +280,24 @@
   magBtns.forEach((b) => b.addEventListener('click', () => (b.dataset.mag === '400' ? toMicro() : toFlower())));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
   if (microSvg.pauseAnimations) microSvg.pauseAnimations();
+
+  // ---------- outro: a small random wish while a petal is held
+  const WISHES = ['소원을 빌어 봐!', '소원이 이루어질 거야!', '놓치지 말고 소원 하나!', '올해 소원, 지금 빌어 봐'];
+  const pop = $('wish-pop'), petalBox = pop.parentElement;
+  let lastWish = -1;
+  document.querySelectorAll('.pt').forEach((pt) => {
+    pt.addEventListener('pointerdown', () => {
+      let k;
+      do { k = Math.floor(Math.random() * WISHES.length); } while (k === lastWish);
+      lastWish = k;
+      const a = pt.getBoundingClientRect(), b = petalBox.getBoundingClientRect();
+      pop.textContent = WISHES[k];
+      pop.style.left = `${a.left + a.width / 2 - b.left}px`;
+      pop.style.top = `${a.top + a.height / 2 - b.top}px`;
+      pop.classList.add('is-on');
+    });
+  });
+  const hideWish = () => pop.classList.remove('is-on');
+  window.addEventListener('pointerup', hideWish);
+  window.addEventListener('pointercancel', hideWish);
 })();
